@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PR #{{NUMBER}} explained: {{SHORT_TITLE}}</title>
+<style>:root{color-scheme:light}
+:root{--bg:#fbfaf7;--fg:#23262b;--mute:#646b75;--line:#dcd9d0;--card:#fff;--accent:#1f5fa8;--soft:#e8f0fa;--good:#1d7a4c;--goodbg:#e5f4ec;--bad:#b0372b;--badbg:#fbeae7;--warn:#8a5a00;--warnbg:#fdf3dc;--code:#f3f1ea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:800px;margin:0 auto;padding:36px 20px 90px}
+h1,h2,h3,h4,nav,.box,.tag,button,th,.lbl,summary{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.5rem;margin:60px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:1.13rem;margin:32px 0 8px}
+a{color:var(--accent)}
+.meta{color:var(--mute);font:15px system-ui,sans-serif}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:24px 0;font-size:15px}
+nav ol{margin:4px 0;padding-left:22px}
+code{font:.86em ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{white-space:pre;overflow-x:auto;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+pre .a{color:var(--good)}pre .d{color:var(--bad)}pre .c{color:var(--mute)}
+.call{border-left:4px solid var(--accent);background:var(--soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:18px 0}
+.call.warn{border-color:var(--warn);background:var(--warnbg)}
+.call b:first-child{font-family:system-ui,sans-serif}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:20px 0}
+.fig>.lbl{font-size:13px;color:var(--mute);margin-bottom:12px}
+.flow{display:flex;align-items:stretch;gap:8px}
+.box{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;line-height:1.4;background:var(--bg)}
+.box b{display:block}
+.box small{color:var(--mute);overflow-wrap:anywhere}
+.box.new{border-color:var(--good);background:var(--goodbg)}
+.box.gone{border-color:var(--bad);background:var(--badbg)}
+.arr{align-self:center;color:var(--mute);font:13px system-ui,sans-serif;text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cols>div{min-width:0}
+.stack{display:grid;gap:6px;margin-top:8px}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.tag.hi{background:var(--badbg);color:var(--bad)}.tag.md{background:var(--warnbg);color:var(--warn)}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:18px 0}
+.q p{margin:0 0 10px}
+.q button{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.4;cursor:pointer}
+.q button:hover:enabled,.q button:focus-visible{border-color:var(--accent)}
+.q button.ok{background:var(--goodbg);border-color:var(--good)}
+.q button.no{background:var(--badbg);border-color:var(--bad)}
+.fb{font-size:15.5px;margin-top:10px}
+@media(max-width:620px){.flow{flex-direction:column}.arr{transform:none}.cols{grid-template-columns:1fr}body{font-size:16px}}
+.box.later{border-style:dashed}.cmt{margin:14px 0}.cmt p{margin:4px 0}h2,h3{scroll-margin-top:12px}p,li,td,.lbl,.meta{overflow-wrap:anywhere}td:first-child{overflow-wrap:normal}pre.w{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main>
+<h1>PR #{{NUMBER}}: {{TITLE}}</h1>
+<p class="meta">{{REPO}} &middot; by {{AUTHOR}} &middot; into <code>{{BASE}}</code> &middot; {{FILES}} files, +{{ADDED}} &minus;{{REMOVED}} &middot; commit <code>{{SHA}}</code></p>
+
+<div class="call"><b>In one minute.</b> {{SUMMARY}}</div>
+
+<nav aria-label="Contents">
+<b>Contents</b>
+<ol>
+<li><a href="#background">Background</a></li>
+<li><a href="#intuition">Intuition</a></li>
+<li><a href="#code">Code walkthrough</a></li>
+<li><a href="#quiz">Quiz</a></li>
+<li><a href="#findings">Findings to check (hidden until you open them)</a></li>
+</ol>
+</nav>
+
+<h2 id="background">1. Background</h2>
+<details>
+<summary>New to this service? Start here (skip if you know it)</summary>
+{{BEGINNER_BACKGROUND}}
+</details>
+{{BACKGROUND}}
+
+<h2 id="intuition">2. Intuition</h2>
+<!-- Diagram parts. Box classes: new (green), gone (red), later (dashed, not built yet).
+<div class="fig"><div class="lbl">Caption naming the example used</div>
+  <div class="flow">
+    <div class="box"><b>Browser</b><small>POST /orders</small></div>
+    <div class="arr">&rarr;</div>
+    <div class="box new"><b>Service</b><small>saves order 42</small></div>
+  </div>
+</div>
+Side by side: <div class="cols"><div>...</div><div>...</div></div>
+Vertical steps: <div class="stack"><div class="box">...</div></div>
+Tables: <div class="tblw"><table>...</table></div>
+-->
+{{INTUITION}}
+
+<h2 id="code">3. Code walkthrough</h2>
+<!-- Code goes in <pre>, HTML-escaped. Added: <span class="a">, removed: <span class="d">, comment: <span class="c">.
+Callouts: <div class="call"> or <div class="call warn">. -->
+{{CODE}}
+
+<h2 id="quiz">4. Quiz</h2>
+<p>Five questions. If one surprises you, reread that step before reviewing.</p>
+<div id="qs"></div>
+<p id="score" class="meta" aria-live="polite"></p>
+
+<h2 id="findings">5. Findings to check</h2>
+<p>Before opening this, write down your own concerns. Seeing someone else's list first tends to narrow what you look for.</p>
+<details>
+<summary>Show the findings (I have written mine down)</summary>
+<p>{{HOW_IT_WAS_TESTED}}</p>
+<div class="tblw"><table>
+<tr><th>#</th><th>Finding</th><th>Evidence</th></tr>
+<!-- <tr><td>1<br><span class="tag hi">High</span></td><td><b>Problem.</b> Why. Fix.</td><td>Reproduced: output</td></tr>
+Severity: class "tag hi" for high, "tag md" for medium, "tag" for low. -->
+{{FINDING_ROWS}}
+</table></div>
+<h3>Smaller points and questions</h3>
+<ul>{{SMALLER_POINTS}}</ul>
+<h3>Comments to paste</h3>
+<p>Nothing has been posted. Each comment covers the full line range and links the official docs.</p>
+<!-- <div class="cmt"><p><b>1.</b> <code>path/file.py</code>, lines 52&ndash;84</p><pre class="w">Comment text</pre></div> -->
+{{COMMENTS}}
+</details>
+</main>
+<script>
+// Five items: q = question, o = options, a = index of the correct option, f = feedback
+const Q={{QUIZ_JSON}};
+let done=0,right=0;
+const root=document.getElementById("qs");
+Q.forEach((x,i)=>{
+ const d=document.createElement("div");d.className="q";
+ const p=document.createElement("p");p.textContent=(i+1)+". "+x.q;d.append(p);
+ const fb=document.createElement("div");fb.className="fb";fb.setAttribute("aria-live","polite");
+ const bs=x.o.map((t,j)=>{const b=document.createElement("button");b.type="button";b.textContent=t;
+  b.onclick=()=>{bs.forEach(z=>z.disabled=true);bs[x.a].classList.add("ok");
+   const ok=j===x.a;if(!ok)b.classList.add("no");
+   fb.textContent=(ok?"Correct. ":"Not quite. ")+x.f;done++;if(ok)right++;
+   document.getElementById("score").textContent="Score: "+right+" of "+done+" answered";};
+  d.append(b);return b;});
+ d.append(fb);root.append(d);
+});
+</script>
+</body>
+</html>
