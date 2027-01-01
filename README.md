@@ -17,3 +17,11 @@ Then, in your agent:
 ```text
 /pr-review-guide <PR link>
 ```
+
+## Credits
+
+The explainer page in `pr-review-guide` is inspired by the `explain-diff-html` skill from [adamtait/dotfiles](https://github.com/adamtait/dotfiles).
+
+## License
+
+[MIT](LICENSE)
